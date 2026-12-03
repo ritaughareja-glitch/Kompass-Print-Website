@@ -1,0 +1,481 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Publicly non-sensitive client workspace preferences and role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "admin"]
+        },
+        "twoFactorEnabled": {
+          "type": "boolean"
+        },
+        "preferences": {
+          "type": "array",
+          "description": "Preferred print and gifting categories (max 8)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "twoFactorEnabled", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and 2FA security configuration for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "shippingAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "totpSecret": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "twoFactorVerifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Printing, branding, or corporate gifting catalog item with live inventory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Printing", "Branding", "Gifting"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "minOrderQty": {
+          "type": "integer"
+        },
+        "stockQty": {
+          "type": "integer"
+        },
+        "reorderThreshold": {
+          "type": "integer"
+        },
+        "leadTimeDays": {
+          "type": "integer"
+        },
+        "finishes": {
+          "type": "array"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "sku", "name", "category", "unitPrice", "minOrderQty", "stockQty", "reorderThreshold", "leadTimeDays", "active", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Bulk order inquiry and CRM lead record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "serviceCategory": {
+          "type": "string",
+          "enum": ["Printing", "Branding", "Gifting", "Full Suite"]
+        },
+        "quantityTier": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "budgetRange": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "projectBrief": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "referenceProject": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Qualified", "Quoted", "Won", "Archived"]
+        },
+        "crmNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "estimatedValue": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "companyName", "contactName", "email", "serviceCategory", "quantityTier", "projectBrief", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or corporate bulk order with payment gateway metadata and live shipping milestones.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "paymentGateway": {
+          "type": "string",
+          "enum": ["Stripe", "Bank Transfer", "Corporate Net-30", "Razorpay", "PayPal"]
+        },
+        "paymentReference": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Paid", "Authorized", "Invoice Issued"]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["Order Confirmed", "Pre-Press & Proofing", "In Production", "Quality Check", "Shipped", "Delivered"]
+        },
+        "carrier": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "itemSummary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerEmail", "shippingAddress", "paymentGateway", "paymentReference", "paymentStatus", "shippingStatus", "subtotal", "totalAmount", "itemSummary", "itemCount", "createdAt", "updatedAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Automated email notification log for order updates and bulk inquiry confirmations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "recipientEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "bodyPreview": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["Email", "Portal"]
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["Sent", "Queued", "Recorded"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "recipientEmail", "subject", "bodyPreview", "channel", "deliveryStatus", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Traffic and conversion funnel telemetry event for business decision-making.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["page_view", "portfolio_view", "nlp_search", "lead_submit", "add_to_cart", "checkout_complete"]
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80
+        },
+        "value": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "eventType", "category", "sessionId", "createdAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "CMS configuration for Home banners, section headings, About Us copy, service divisions, industries, portfolio showcase, and company contact details.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "company": {
+          "type": "object",
+          "description": "Company name, tagline, email, phone, and Jaipur plant address."
+        },
+        "banners": {
+          "type": "array",
+          "description": "Home hero swiping banner slides (1 to 6 items)."
+        },
+        "home": {
+          "type": "object",
+          "description": "Home page section headings, 4 KPI proof stats, and marquee highlights."
+        },
+        "about": {
+          "type": "object",
+          "description": "About Us hero copy, image URL, facility headings, and 3 manufacturer value pillars."
+        },
+        "servicePillars": {
+          "type": "array",
+          "description": "Three core divisions (Printing, Branding, Gifting) with headlines, summaries, and item lists."
+        },
+        "industriesServed": {
+          "type": "array",
+          "description": "List of industry verticals displayed across Home, About, and Bulk Quote pages."
+        },
+        "portfolioProjects": {
+          "type": "array",
+          "description": "Portfolio and Home featured case studies."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "company", "banners", "home", "about", "servicePillars", "industriesServed", "portfolioProjects", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "User public workspace profile and preferences."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII and 2FA security configuration."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Kompass Print catalog items and live stock inventory."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Incoming bulk order requests and CRM pipeline records."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Processed orders with payment gateway references and live shipping updates."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Automated customer email notification history."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Traffic and conversion analytics events."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Admin-managed CMS storefront text, banners, About Us copy, and portfolio configuration."
+    }
+  }
+}

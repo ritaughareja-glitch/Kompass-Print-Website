@@ -1,0 +1,6 @@
+{
+  "name": "Kompass Print",
+  "description": "Precision commercial printing, bespoke brand packaging, and corporate gifting studio with AI product discovery, automated bulk checkout, CRM, client portal with 2FA, and live order analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
